@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reminder Flow</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">⚡</div>
+        <div>
+          <h1>Reminder Flow</h1>
+          <p>IndexedDB + SW + Notifications</p>
+        </div>
+      </div>
+
+      <section class="card form-card">
+        <h2>Add Task</h2>
+
+        <form id="taskForm" class="task-form">
+          <label>
+            Task Name
+            <input id="taskName" type="text" placeholder="football" autocomplete="off" required />
+          </label>
+
+          <label>
+            Reminder Time
+            <input id="taskTime" type="time" required />
+          </label>
+
+          <label>
+            Date
+            <input id="taskDate" type="date" required />
+          </label>
+
+          <button type="submit">+ Add Task</button>
+        </form>
+
+        <button id="enableNotificationsBtn" class="secondary-btn">Enable Notifications</button>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Monthly Streak</h2>
+          <select id="monthSelect"></select>
+        </div>
+        <div class="streak-box">
+          <div class="streak-number" id="streakNumber">0</div>
+          <div class="streak-label">days active in selected month</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Live Queue</h2>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar card">
+        <div>
+          <h2>Today’s Calendar</h2>
+          <p id="todayLabel"></p>
+        </div>
+        <div id="permissionStatus" class="permission-pill">Notifications: unknown</div>
+      </header>
+
+      <section class="card calendar-card">
+        <div class="calendar-head">
+          <button id="prevMonthBtn" aria-label="Previous month">‹</button>
+          <div>
+            <h2 id="calendarTitle">Month</h2>
+            <p>Days with sent reminders get highlighted</p>
+          </div>
+          <button id="nextMonthBtn" aria-label="Next month">›</button>
+        </div>
+
+        <div class="weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
